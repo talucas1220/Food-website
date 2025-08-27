@@ -1,14 +1,12 @@
   const marqueeInner = document.querySelector(".marquee__inner");
   const span = marqueeInner.querySelector("span");
 
-  // 复制内容以制造无缝滚动
+ 
   const clone = span.cloneNode(true);
   marqueeInner.appendChild(clone);
 
-  // 获取滚动距离（1个span + 间距）
   const contentWidth = span.offsetWidth + parseFloat(getComputedStyle(span).marginRight);
 
-  // 无限滚动动画
   gsap.to(".marquee__inner", {
     x: -contentWidth,
     duration: 10,
@@ -89,10 +87,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (entry.isIntersecting) {
           entry.target.classList.add("slide-visible");
         } else {
-          entry.target.classList.remove("slide-visible"); // 离开时移除
+          entry.target.classList.remove("slide-visible");
         }
       });
-    }, { threshold: 0.2 }); // 超过20%可见时触发
+    }, { threshold: 0.2 }); 
 
     observer.observe(target);
   });
